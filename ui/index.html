@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>内网 GPU 监控</title>
+  <style>/* DASHBOARD_CSS */</style>
+</head>
+<body>
+  <main>
+    <header class="heading">
+      <h1>内网 GPU 监控</h1>
+    </header>
+    <form id="add-machine" class="add-form">
+      <label class="note-field">机器备注<input id="machine-note" placeholder="例如 实验室 1 号机" maxlength="80" autocomplete="off"></label>
+      <label>内网 IP<input id="ip" placeholder="输入 IPv4 或 IPv6" maxlength="80" autocomplete="off" spellcheck="false" required></label>
+      <label>SSH 端口<input id="port" type="number" min="1" max="65535" value="22" required></label>
+      <button type="button" disabled>添加机器</button>
+    </form>
+    <p id="notice" class="notice" role="status">正在载入机器列表…</p>
+    <div id="machines" class="machines"></div>
+  </main>
+
+  <dialog id="login" aria-labelledby="login-title">
+    <form id="credentials" autocomplete="off">
+      <header>
+        <h2 id="login-title">SSH 登录</h2>
+        <p id="login-address" class="mono subdued"></p>
+      </header>
+      <section id="verification" hidden>
+        <p id="key-status" role="status"></p>
+        <code id="fingerprint" class="fingerprint" hidden></code>
+      </section>
+      <div id="login-fields" class="fields" hidden>
+        <label>登录账号<input id="username" maxlength="128" autocomplete="off" spellcheck="false"></label>
+        <label>密码<input id="password" type="password" maxlength="4096" autocomplete="off"></label>
+        <label class="checkbox"><input id="remember" type="checkbox">记住密码</label>
+        <p class="subdued">优先保存到系统凭据库。凭据库不可用时，仅在插件本次运行期间保留。</p>
+      </div>
+      <p id="login-error" class="notice error" role="status" hidden></p>
+      <footer>
+        <button class="secondary" id="cancel" type="button">取消</button>
+        <button id="retry-key" class="secondary" type="button" hidden>重试</button>
+        <button id="trust-key" type="button" hidden>信任指纹</button>
+        <button id="connect" type="button" hidden>连接</button>
+      </footer>
+    </form>
+  </dialog>
+  <dialog id="settings" aria-labelledby="settings-title">
+    <form id="machine-settings">
+      <header><h2 id="settings-title">机器设置</h2><p id="settings-address" class="mono subdued"></p></header>
+      <label>机器备注<input id="edit-note" maxlength="80" autocomplete="off" placeholder="留空时显示 IP"></label>
+      <p id="settings-error" class="notice error" role="status" hidden></p>
+      <div class="actions">
+        <button id="change-login" class="secondary" type="button" hidden>重新输入密码</button>
+        <button id="forget-password" class="secondary" type="button" hidden>清除记住的密码</button>
+      </div>
+      <footer><button id="cancel-settings" class="secondary" type="button">取消</button><button id="save-note" type="button">保存备注</button></footer>
+    </form>
+  </dialog>
+  <dialog id="remove-dialog" aria-labelledby="remove-title">
+    <div class="dialog-content">
+      <header><h2 id="remove-title">移除机器</h2><p id="remove-address" class="mono subdued"></p></header>
+      <p>移除会断开 SSH，并清除已保存的主机指纹和密码。</p>
+      <footer><button id="cancel-remove" class="secondary" type="button" autofocus>取消</button><button id="confirm-remove" class="danger" type="button">移除</button></footer>
+    </div>
+  </dialog>
+  <script>/* DASHBOARD_JS */</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "lan-gpu-monitor",
+  "displayName": "内网 GPU 监控",
+  "description": "通过 SSH 查看内网 Linux 机器的 NVIDIA GPU 显存、GPU 利用率和 CPU 平均使用率。",
+  "version": "1.1.0",
+  "suggestedPrompts": ["打开内网 GPU 监控面板"]
+}

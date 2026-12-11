@@ -1,0 +1,13 @@
+/node_modules/
+/dist/
+*.zip
+
+.env
+.env.*
+.npmrc
+/data/
+/machines.json
+/machines.json.*.tmp
+*.pem
+*.key
+*.log
